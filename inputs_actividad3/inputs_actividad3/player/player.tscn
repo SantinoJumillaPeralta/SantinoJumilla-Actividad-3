@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dl20c6v8jnswi"]
+
+[ext_resource type="Script" uid="uid://btgpimddubsoo" path="res://player/player.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cfjs8i0ek8yot" path="res://player/player.png" id="2"]
+[ext_resource type="Script" uid="uid://wkjkj6hj4e7l" path="res://player/PlayerMouseFollow.gd" id="2_g6k8r"]
+[ext_resource type="Script" uid="uid://brsht1oyxf0cv" path="res://player/PlayerTapMove.gd" id="3_boad6"]
+[ext_resource type="Script" uid="uid://suuy8gaitc8r" path="res://player/PlayerKeyboardPolling.gd" id="4_rgyib"]
+[ext_resource type="Script" uid="uid://b53eoid2ot3jq" path="res://player/PlayerKeyboardEvents.gd" id="5_hg6s5"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(15.8, 15.8)
+
+[node name="player" type="CharacterBody2D" unique_id=1597121510]
+script = ExtResource("1")
+mouse_follow_script = ExtResource("2_g6k8r")
+tap_move_script = ExtResource("3_boad6")
+keyboard_polling_script = ExtResource("4_rgyib")
+keyboard_events_script = ExtResource("5_hg6s5")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=449241281]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1060709665]
+visible = false
+shape = SubResource("1")
